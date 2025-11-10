@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banners</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-color: #f3f3f3;
+      }
+
+      img {
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .controls {
+        margin-top: 20px;
+      }
+
+      button {
+        margin: 0 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="banner" src="./img/1.jpg" alt="banner" />
+    <div class="controls">
+      <button id="stop">Прекратить</button>
+      <button id="resume">Возобновить показ</button>
+    </div>
+
+    <script>
+      const images = ["./img/1.jpg", "./img/2.jpg", "./img/3.JPG", "./img/4.png"];
+      const banner = document.getElementById("banner");
+      const stopBtn = document.getElementById("stop");
+      const resumeBtn = document.getElementById("resume");
+
+      let currentIndex = 0;
+      let intervalId = null;
+
+      function showNextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        banner.src = images[currentIndex];
+      }
+
+      function startSlideshow() {
+        if (!intervalId) {
+          intervalId = setInterval(showNextImage, 10000);
+        }
+      }
+
+      function stopSlideshow() {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+
+      stopBtn.addEventListener("click", stopSlideshow);
+      resumeBtn.addEventListener("click", startSlideshow);
+
+      // Запуск цикла при загрузке страницы
+      startSlideshow();
+    </script>
+  </body>
+</html>
